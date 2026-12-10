@@ -1,31 +1,44 @@
-# Writing guidelines for more natural AI responses
+# Natural AI Writing
 
-## What makes writing sound like AI?
+## What makes a paragraph sound like AI?
 
-Ask whether a file was saved and you might get “The file-saving process has been completed successfully.” A colleague would probably say “Yes, I saved it.” Both answer the question, but the first makes the reader unpack a phrase about a process to find out what happened. That extra work is part of what gives writing an “AI voice.”
+> Flexible meeting points give delivery services more options. This flexibility, however, introduces new challenges for route planning.
 
-The same thing happens across a paragraph. Three neatly balanced bullets can turn out to be three versions of the same point. A sentence beginning with *therefore* can leave out the very step that would explain the conclusion. Even a short, confident answer can lose the limits of a finding when “It worked in our two trials” becomes “It works.” These guidelines pay attention to what the reader has to piece together and what they need to know to judge a claim.
+The second sentence picks up *flexibility* from the first, so the paragraph reads smoothly. But what exactly has become harder to plan? The phrase *new challenges* could finish a paragraph about almost any change to a delivery service. The reader still has to supply the explanation.
+
+This is one kind of writing people have in mind when they say a passage “sounds like AI.” A paragraph announces that a problem matters, calls it complex, and moves on just where the explanation ought to begin. The same habit can show up in a research introduction, a technical explanation, or an answer to an everyday question. This repository collects writing instructions for AI assistants working in English and Chinese. At their center is a question worth asking of any sentence: **What does the reader know at this point, and what can they now understand that they could not understand a sentence ago?**
 
 ## The given–new principle
 
-The most useful place to look is often the boundary between two sentences. **Given** information is something readers already know from the question or the text so far. **New** information is what the sentence adds. Starting from something familiar gives readers a way into the next idea. Once that idea is familiar, a later sentence can build on it.
+Consider how the delivery example reads when we follow the decision a route planner actually faces.
 
-Suppose someone asks, *“Why did my old address come back when I refreshed the page?”*
+> Suppose a customer can meet a delivery van at either the library or the station. Which of those stops adds less travel depends on where the van goes before and after the pickup. Those neighboring stops can change as the planner tries different routes. A meeting point that saves a detour on one route may therefore add one on another.
 
-**A first draft**
+*Which of those stops* refers to two places the reader can already picture. The sentence then introduces something new: the stops before and after the pickup. *Those neighboring stops* takes up that detail and explains why the choice of meeting point depends on the route. By the final sentence, the reader can see the planning difficulty that the first draft called a “challenge.”
 
-> The address field is populated from the server when the page loads. Furthermore, typing a new address updates the form in the browser. The Save button sends the new address to the server.
+This is the **given–new principle**. Begin with something the reader can already identify, whether it comes from the question, the preceding sentence, or shared knowledge. Use that familiar ground to introduce the next part of the explanation. Sometimes a repeated term does the job. Sometimes a short phrase brings two earlier facts together. After a sentence about growing flight demand and limited airport capacity, for example, *that gap between demand and capacity* gives the next sentence a clear subject. A word such as *therefore* earns its place when the reader has enough information to understand the inference.
 
-The facts are there. The reader still has to work backwards from the last sentence to figure out which address was on the server when they refreshed.
+## What else helps writing feel natural?
 
-**A revision using given–new**
+**Give background a job.** In an introduction about airport congestion, rising demand matters because the airport can handle only so many flights in a given period. That tension gives the reader a reason to care about scheduling. A broad opening about the importance of transportation delays the point where the paper’s own question comes into view.
 
-> Until you click Save, your new address is stored only in the browser form. Refreshing the page replaces what’s in the form with the address on the server. Since the server still has your old address, that’s the one you see again.
+**Choose a subject and verb that carry the meaning.** “Drivers can meet customers at several stops” lets the reader picture the arrangement immediately. “The implementation of flexible meeting arrangements” makes the reader unpack an abstraction before finding out who does what. The best choice also depends on the language. Chinese can often leave a familiar subject unstated. In English, a passive construction can be useful when it keeps the object already under discussion at the front of the sentence.
 
-The revision starts with the **new address** from the question. The first sentence tells us where it is. Once **the form** is familiar, the second sentence can explain what refreshing does to it and introduce **the server**. The last sentence uses what we now know about the server to answer the question. Repeating the words *form* and *server* helps us follow the same two things throughout.
+**Keep the limits of a claim where the reader can see them.** If a scheduling method reduced delays in two simulations, write “The method reduced delays in both simulations.” The final three words tell the reader how far the evidence reaches. Removing them would make the sentence shorter and the claim broader.
 
-## Using the guidelines in Codex
+## What the guidelines cover
 
-[AGENTS.md](./AGENTS.md) contains the full instructions for writing in English and Chinese. They also cover when to split a sentence, when a heading earns its place, and when a passive construction helps keep a familiar subject in view. In Chinese, for example, an obvious subject can often be left out. In either language, the reader should be able to follow the explanation and see where the evidence ends.
+`AGENTS.md` approaches natural expression through six choices a writer makes:
 
-For one project, place `AGENTS.md` in the project root. To use it across projects, place it in your Codex home directory, which defaults to `~/.codex/` (on Windows, `%USERPROFILE%\.codex\`). If you already have an `AGENTS.md` there, merge the writing guidance into it to preserve your other instructions. Start a new Codex chat in the project to pick up the file. [Codex guide to AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
+- **Where to begin and how much to explain.** Start with the reader’s main question. Give a direct answer when it is enough, and explain the reasoning when the reader needs it.
+- **How to organize a paragraph.** Develop one main idea at a time. Each sentence should add something the reader needs. Use a list or table when the material is easier to compare or act on in that form.
+- **How to connect one sentence to the next.** Follow the **given–new principle**. Begin with something the reader can already identify, then introduce the next idea. Repeat a key term when it helps the reader keep track of what is being discussed.
+- **How to choose words and shape sentences.** Choose subjects and verbs that make clear who or what is doing what. Keep closely related ideas together, and split a sentence when its clauses and qualifications become hard to follow.
+- **What sounds natural in each language.** In Chinese, an obvious subject can often be left unstated. In English, the passive voice can help a sentence begin with the person or thing the reader is already following.
+- **How far a claim can go.** State the conclusion plainly and keep the conditions, scope, and uncertainty that affect its meaning. A reader should be able to tell what the evidence supports.
+
+## Using the guidelines
+
+The full instructions are in `AGENTS.md`. They cover Chinese and English prose, from short answers to extended academic and technical explanations.
+
+To use them in a single Codex project, place `AGENTS.md` at the project root. To use them across projects, place it in your Codex home directory, normally `~/.codex/`. If you already have an instruction file there, merge in the passages you want to adopt. Start a new chat in the project to load the updated instructions. [Codex guide to AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
