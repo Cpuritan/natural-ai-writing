@@ -1,16 +1,31 @@
-# Codex 中英文写作指南
+# Writing guidelines for more natural AI responses
 
-这份 [AGENTS.md](./AGENTS.md) 用英文写成，指导 Codex 如何用中文和英文回答问题、解释推理和撰写专业文本。它把一组可以跨项目复用的写作偏好放在一个文件里。简单问题直接作答，复杂问题则交代读者理解结论所需的推理、条件和证据。
+## What makes writing sound like AI?
 
-## 它怎样影响回答
+Ask whether a file was saved and you might get “The file-saving process has been completed successfully.” A colleague would probably say “Yes, I saved it.” Both answer the question, but the first makes the reader unpack a phrase about a process to find out what happened. That extra work is part of what gives writing an “AI voice.”
 
-- **先回应读者最关心的问题。** 每段围绕一个意思展开。只有当标题、列表或表格有助于理解、比较或操作时，才采用这些形式。
-- **从已知信息引入新信息。** 先承接读者已经理解的内容，再解释下一步推理。遇到概念转换时，把两者的关系说清楚。
-- **遵循各自语言的表达习惯。** 中文注意语序、节奏和指代。英文保持主语与谓语的联系清楚，在被动语态更适合承接前文时自然使用。
-- **保留影响结论的条件。** 例如，一项方法只在两个小规模算例中降低了成本，简写时仍应交代验证范围。可以写成“该方法在两个小规模算例中均降低了成本”。
+The same thing happens across a paragraph. Three neatly balanced bullets can turn out to be three versions of the same point. A sentence beginning with *therefore* can leave out the very step that would explain the conclusion. Even a short, confident answer can lose the limits of a finding when “It worked in our two trials” becomes “It works.” These guidelines pay attention to what the reader has to piece together and what they need to know to judge a claim.
 
-## 在 Codex 中使用
+## The given–new principle
 
-如果希望多个项目共用这些偏好，把 `AGENTS.md` 放在 Codex 用户目录中。默认路径为 `~/.codex/AGENTS.md`，Windows 上对应 `%USERPROFILE%\.codex\AGENTS.md`。如果只希望在一个项目中使用，把文件放在该项目的根目录。目标位置已有同名文件时，可以只合并需要的段落，保留原有项目约定。
+The most useful place to look is often the boundary between two sentences. **Given** information is something readers already know from the question or the text so far. **New** information is what the sentence adds. Starting from something familiar gives readers a way into the next idea. Once that idea is familiar, a later sentence can build on it.
 
-在目标项目中新开一个 Codex 对话，即可使用相应指令。有关全局指令和项目指令的加载顺序，参见 [Codex 官方文档](https://learn.chatgpt.com/docs/agent-configuration/agents-md)。
+Suppose someone asks, *“Why did my old address come back when I refreshed the page?”*
+
+**A first draft**
+
+> The address field is populated from the server when the page loads. Furthermore, typing a new address updates the form in the browser. The Save button sends the new address to the server.
+
+The facts are there. The reader still has to work backwards from the last sentence to figure out which address was on the server when they refreshed.
+
+**A revision using given–new**
+
+> Until you click Save, your new address is stored only in the browser form. Refreshing the page replaces what’s in the form with the address on the server. Since the server still has your old address, that’s the one you see again.
+
+The revision starts with the **new address** from the question. The first sentence tells us where it is. Once **the form** is familiar, the second sentence can explain what refreshing does to it and introduce **the server**. The last sentence uses what we now know about the server to answer the question. Repeating the words *form* and *server* helps us follow the same two things throughout.
+
+## Using the guidelines in Codex
+
+[AGENTS.md](./AGENTS.md) contains the full instructions for writing in English and Chinese. They also cover when to split a sentence, when a heading earns its place, and when a passive construction helps keep a familiar subject in view. In Chinese, for example, an obvious subject can often be left out. In either language, the reader should be able to follow the explanation and see where the evidence ends.
+
+For one project, place `AGENTS.md` in the project root. To use it across projects, place it in your Codex home directory, which defaults to `~/.codex/` (on Windows, `%USERPROFILE%\.codex\`). If you already have an `AGENTS.md` there, merge the writing guidance into it to preserve your other instructions. Start a new Codex chat in the project to pick up the file. [Codex guide to AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
