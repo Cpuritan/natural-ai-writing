@@ -6,7 +6,7 @@
 
 The second sentence picks up *flexibility* from the first, so the paragraph reads smoothly. But what exactly has become harder to plan? The phrase *new challenges* could finish a paragraph about almost any change to a delivery service. The reader still has to supply the explanation.
 
-This is one kind of writing people have in mind when they say a passage “sounds like AI.” A paragraph announces that a problem matters, calls it complex, and moves on just where the explanation ought to begin. The same habit can show up in a research introduction, a technical explanation, or an answer to an everyday question. This repository collects writing instructions for AI assistants working in English and Chinese. At their center is a question worth asking of any sentence: **What does the reader know at this point, and what can they now understand that they could not understand a sentence ago?**
+This is one kind of writing people have in mind when they say a passage “sounds like AI.” A paragraph announces that a problem matters, calls it complex, and moves on just where the explanation ought to begin. The same habit can show up in a research introduction, a technical explanation, or an answer to an everyday question. This repository collects [writing guidelines](AGENTS.md) for people who use Codex or Google Antigravity in English and Chinese. At their center is a question worth asking of any sentence: **What does the reader know at this point, and what can they now understand that they could not understand a sentence ago?**
 
 ## The given–new principle
 
@@ -28,17 +28,19 @@ This is the **given–new principle**. Begin with something the reader can alrea
 
 ## What the guidelines cover
 
-`AGENTS.md` approaches natural expression through six choices a writer makes:
+The instructions have three sections. The user's explicit requirements take precedence over the defaults.
 
-- **Where to begin and how much to explain.** Start with the reader’s main question. Give a direct answer when it is enough, and explain the reasoning when the reader needs it.
-- **How to organize a paragraph.** Develop one main idea at a time. Each sentence should add something the reader needs. Use a list or table when the material is easier to compare or act on in that form.
-- **How to connect one sentence to the next.** Follow the **given–new principle**. Begin with something the reader can already identify, then introduce the next idea. Repeat a key term when it helps the reader keep track of what is being discussed.
-- **How to choose words and shape sentences.** Choose subjects and verbs that make clear who or what is doing what. Keep closely related ideas together, and split a sentence when its clauses and qualifications become hard to follow.
-- **What sounds natural in each language.** In Chinese, an obvious subject can often be left unstated. In English, the passive voice can help a sentence begin with the person or thing the reader is already following.
-- **How far a claim can go.** State the conclusion plainly and keep the conditions, scope, and uncertainty that affect its meaning. A reader should be able to tell what the evidence supports.
+- **General interaction, code, and LaTeX.** Use Simplified Chinese by default for conversation, task summaries, plans, and walkthroughs. In Python files and Jupyter notebooks, write comments in Chinese, label figures in academic English, and explain each plot in a Chinese comment immediately after the plotting code. Write LaTeX body text in paragraphs and preserve mathematical notation and template formatting. When shortening a passage, keep its claims within the limits of the original evidence.
+- **Chinese writing.** Build each paragraph around one idea. A sentence can pick up a detail from the preceding sentence or bring together several earlier observations. Omit a repeated subject when the reader can still identify it. The section also covers sentence length, the use of bold in long-form prose, and how to choose a source that directly supports a claim.
+- **English writing.** Give paragraphs a clear focus, use concrete subjects and verbs, and keep technical terms consistent. Choose tense and voice to suit the passage. When reporting a result, make clear how much certainty the evidence supports.
 
 ## Using the guidelines
 
-The full instructions are in `AGENTS.md`. They cover Chinese and English prose, from short answers to extended academic and technical explanations.
+Copy the contents of [AGENTS.md](AGENTS.md) to the file for your assistant and preferred scope. If that file already contains instructions you use, merge the passages you want to adopt.
 
-To use them in a single Codex project, place `AGENTS.md` at the project root. To use them across projects, place it in your Codex home directory, normally `~/.codex/`. If you already have an instruction file there, merge in the passages you want to adopt. Start a new chat in the project to load the updated instructions. [Codex guide to AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
+| Assistant | Across projects | For one project |
+| --- | --- | --- |
+| Codex | `~/.codex/AGENTS.md` (default Codex home) | `AGENTS.md` at the project root |
+| Google Antigravity | `~/.gemini/GEMINI.md` | `AGENTS.md` at the project root |
+
+If you use both assistants in one repository, a single project-root `AGENTS.md` serves both. For details on how each assistant loads instructions, see the [Codex guide to AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md) and [Google Antigravity rules guide](https://antigravity.google/docs/rules/).
